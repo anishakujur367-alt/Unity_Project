@@ -11,9 +11,7 @@ public class Catcher : MonoBehaviour
     {
         float input = Input.GetAxisRaw("Horizontal");
 
-        transform.Translate(
-            speed * input * Vector3.right * Time.deltaTime
-        );
+        transform.Translate(speed * input * Vector3.right * Time.deltaTime);
 
         Vector3 pos = transform.position;
         pos.x = Mathf.Clamp(pos.x, -limit, limit);
@@ -22,21 +20,9 @@ public class Catcher : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Something touched the catcher!");
-
         if (other.CompareTag("Coin"))
         {
-            Debug.Log("COIN DETECTED!");
-
-            if (gameManager != null)
-            {
-                gameManager.AddScore();
-            }
-            else
-            {
-                Debug.LogError("GameManager is not assigned!");
-            }
-
+            gameManager.AddScore();
             Destroy(other.gameObject);
         }
     }
