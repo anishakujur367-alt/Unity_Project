@@ -25,5 +25,11 @@ public class Catcher : MonoBehaviour
             gameManager.AddScore();
             Destroy(other.gameObject);
         }
+
+        if (other.CompareTag("Bomb"))
+        {
+            gameManager.LoseLife();
+            Destroy(other.gameObject);
+        }
     }
 }
